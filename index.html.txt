@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Social Tracker</title>
+<style>
+body{background:#111;color:#fff;font-family:Arial;text-align:center;padding:20px}
+textarea{width:40%;height:180px;margin:10px}
+button{padding:10px 15px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<h1>📊 Social Tracker</h1>
+
+<h3>Instagram</h3>
+<textarea id="ig_f" placeholder="Followers"></textarea>
+<textarea id="ig_g" placeholder="Following"></textarea>
+
+<h3>TikTok</h3>
+<textarea id="tt_f" placeholder="Followers"></textarea>
+<textarea id="tt_g" placeholder="Following"></textarea>
+
+<br>
+<button onclick="run()">Analiz Et</button>
+
+<h2>Sonuç</h2>
+
+<h3>IG geri takip etmeyenler</h3>
+<pre id="ig"></pre>
+
+<h3>TikTok geri takip etmeyenler</h3>
+<pre id="tt"></pre>
+
+<script>
+const arr=x=>x.split("\n").map(e=>e.trim()).filter(Boolean);
+
+function diff(a,b){return b.filter(x=>!a.includes(x));}
+
+function run(){
+let ig_f=arr(ig_f=document.getElementById("ig_f").value);
+let ig_g=arr(document.getElementById("ig_g").value);
+
+let tt_f=arr(document.getElementById("tt_f").value);
+let tt_g=arr(document.getElementById("tt_g").value);
+
+document.getElementById("ig").innerText =
+diff(ig_f,ig_g).join("\n") || "Herkes geri takipte 😎";
+
+document.getElementById("tt").innerText =
+diff(tt_f,tt_g).join("\n") || "Herkes geri takipte 😎";
+}
+</script>
+
+</body>
+</html>
